@@ -1,5 +1,5 @@
-"""Petits outils pour fabriquer des maillages 3D (boîtes ombrées, bandes, rubans)."""
-from math import hypot
+"""Petits outils pour fabriquer des maillages 3D (boîtes ombrées, bandes, rubans, disques)."""
+from math import cos, hypot, pi, sin
 
 from ursina import Mesh, Vec3, Vec4
 
@@ -45,6 +45,20 @@ def ajouter_boite(sommets, tris, coul, x0, y0, z0, x1, y1, z1, base, facteur=1.0
 def ajouter_plat(sommets, tris, coul, x0, z0, x1, z1, y, base):
     """Rectangle horizontal à la hauteur y."""
     tris.append(_quad(sommets, coul, (x0, y, z0), (x0, y, z1), (x1, y, z1), (x1, y, z0), teinte(base, 1.0)))
+
+
+def ajouter_disque(sommets, tris, coul, cx, cz, rayon, y, base, n=20):
+    """Disque horizontal centré en (cx, cz), à la hauteur y."""
+    c = teinte(base, 1.0)
+    centre = len(sommets)
+    sommets.append((cx, y, cz))
+    coul.append(c)
+    for k in range(n):
+        a = 2 * pi * k / n
+        sommets.append((cx + rayon * cos(a), y, cz + rayon * sin(a)))
+        coul.append(c)
+    for k in range(n):
+        tris.append((centre, centre + 1 + k, centre + 1 + (k + 1) % n))
 
 
 def ajouter_ruban(sommets, tris, coul, points, y, largeur, base):
