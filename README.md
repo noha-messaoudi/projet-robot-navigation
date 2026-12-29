@@ -6,11 +6,6 @@ Simulation 3D (Python + Ursina) d'un robot qui doit rejoindre une destination su
 de **200 × 200 cases**, en évitant des obstacles qui peuvent apparaître ou disparaître pendant
 le déplacement. Le robot recalcule son chemin quand il est bloqué.
  
-**Auteurs :** Messaoudi Noha, Slimani Nissette
-**Encadrant :** Abdelhak Goutal
-**Rapport :** `Rubon_projet.pdf` (dans la branche `main`)
- 
- 
  
 ## Fonctionnalités
  
